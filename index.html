@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Librería Escolaris</title>
+
+  <!-- ICONOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- FUENTES -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- ESTILOS GENERALES -->
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="menu">
+      <img src="imagenes/imagenuna" alt="library" class="logo-img">
+      <a href="index.html">Home</a>
+      <!--<span>Categorías</span>-->
+    </div>
+
+
+
+    <div class="actions">
+      <!-- BUSCADOR -->
+      <div class="search-box">
+        <i class="fa fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Buscar productos...">
+      </div>
+
+      <button class="icon-btn" onclick="mostrarCarrito()">
+        <i class="fa fa-bag-shopping"></i>
+        <span id="cartCount" style="font-size:10px;color:#000000"></span>
+      </button>
+      <!-- Loader de carga inicial -->
+      <div id="pageLoader" style="
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.4s ease;
+">
+        <div style="font-size: 70px; color: #000000; margin-bottom: 20px;">
+          <i class="fa fa-spinner fa-spin"></i>
+        </div>
+        <h2 style="
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: #000000;
+    margin-bottom: 12px;
+  ">
+          Cargando colección...
+        </h2>
+        <p style="color: #555; font-size: 16px;">
+          Preparando los productos
+        </p>
+      </div>
+
+    </div>
+  </header>
+
+
+  <div class="text-carousel">
+    <div class="text-inner" id="textInner">
+      <div class="text-track">
+        <span>CALIDAD PREMIUM</span>
+        <span>LOS MEJORES MODELOS PARA TI</span>
+        <span>NUEVAS COLECCIONES</span>
+        <span>PRODUCTOS EXCLUSIVOS</span>
+        <span>ENVIOS A TODO EL PERÚ</span>
+      </div>
+
+      <!-- CLON -->
+      <div class="text-track">
+        <span>CALIDAD PREMIUM</span>
+        <span>LOS MEJORES MODELOS PARA TI</span>
+        <span>NUEVAS COLECCIONES</span>
+        <span>PRODUCTOS EXCLUSIVOS</span>
+        <span>ENVIOS A TODO EL PERÚ</span>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div id="categoriesBar" class="categories-bar"></div>
+  <section class="products-grid" id="productsGrid"></section>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="app.js"></script>
+
+</body>
+
+</html>
