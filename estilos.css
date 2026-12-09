@@ -1,0 +1,1713 @@
+/* ======================================================================
+   estilos.css — DISEÑO DE LA PÁGINA (colores, tamaños, bordes y posiciones)
+   ======================================================================
+   CÓMO USAR ESTE ARCHIVO
+   - Para cambiar algo, busca con Ctrl+F el nombre de la clase (ej: .product-card).
+     Los nombres entre comillas en index.html (class="...") y app.js son estos mismos.
+   - Cada regla tiene sobre ella un comentario que explica qué controla.
+   - Algunas reglas aparecen varias veces porque el archivo fue creciendo.
+     Si dos reglas tocan lo mismo, GANA LA QUE ESTÁ MÁS ABAJO.
+   - Las reglas marcadas "NO SE USA" son de versiones anteriores de la página.
+   - Los estilos de Ofertas, Combos, Banners, Proyectos y Nosotros están AL FINAL.
+   - Colores usados: negro #000000, rojo de oferta #e11d48, naranja de liquidación #ea580c.
+   ====================================================================== */
+
+    /* Quita los márgenes y rellenos que el navegador pone por defecto, y hace que el ancho incluya el borde. */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Página completa: tipo de letra (Poppins) y fondo blanco. (Se repite más abajo con pequeños ajustes.) */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+    }
+
+    /* HEADER */
+    /* CABECERA: logo a la izquierda y buscador + carrito a la derecha. */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 30px;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Textos sueltos del menú de la cabecera (separación y cursor de mano). */
+    .menu span {
+      margin-right: 15px;
+      cursor: pointer;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Contenedor del logo (tipografía y tamaño). Se repite más abajo. */
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+    }
+
+    /* Grupo de la derecha de la cabecera: buscador y carrito en fila. */
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Caja del buscador (fondo gris, bordes redondos). Se repite más abajo; gana la última. */
+    .search-box {
+      display: flex;
+      align-items: center;
+      border: 1px solid #ccc;
+      border-radius: 30px;
+      padding: 5px 15px;
+    }
+
+    /* Campo de texto del buscador. Aparece 3 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .search-box input {
+      border: none;
+      outline: none;
+      padding: 5px;
+    }
+
+    /* ICONOS HEADER GRANDES */
+    /* Botones redondos con icono de la cabecera (carrito). */
+    .icon-btn {
+      background: none;
+      border: none;
+      font-size: 35px;
+      /* ⬅️ más grande */
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    /* Ícono SUCCESS rosado pastel */
+    /* Icono de ✓ en las ventanas de éxito (color del borde). */
+    .swal2-icon.swal2-success {
+      border-color: #ffc1d3 !important;
+    }
+
+    .swal2-icon.swal2-success .swal2-success-line-tip,
+    /* Palito largo del ✓ de éxito. */
+    .swal2-icon.swal2-success .swal2-success-line-long {
+      background-color: #ffc1d3 !important;
+    }
+
+    /* Círculo alrededor del ✓ de éxito. */
+    .swal2-success-ring {
+      border-color: rgba(255, 158, 207, 0.3) !important;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Contenedor del logo (tipografía y tamaño). Se repite más abajo. */
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 62px;
+      letter-spacing: 4px;
+      font-weight: 600;
+      flex: 1;
+      text-align: center;
+      margin-left: 10px;
+      /* 👉 mueve a la derecha */
+    }
+
+
+    /* Corazón rosado */
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Icono de corazón en los botones de la cabecera (no se muestra actualmente). */
+    .icon-btn i.fa-heart {
+      color: #ffc1d3;
+    }
+
+    /* Usuario */
+    /* Icono de usuario en los botones de la cabecera. */
+    .icon-btn i.fa-user {
+      color: #333;
+    }
+
+    /* Buscador más grande */
+    /* Caja del buscador (fondo gris, bordes redondos). Se repite más abajo; gana la última. */
+    .search-box {
+      display: flex;
+      align-items: center;
+      border: 1px solid #ddd;
+      border-radius: 40px;
+      padding: 8px 18px;
+    }
+
+    /* Lupa dentro del buscador. */
+    .search-box i {
+      font-size: 18px;
+      margin-right: 8px;
+    }
+
+    /* Campo de texto del buscador. */
+    .search-box input {
+      border: none;
+      outline: none;
+      font-size: 15px;
+      width: 160px;
+    }
+
+
+    /* HERO */
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Imagen grande de portada a todo el ancho. Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 20px;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Imagen dentro de la portada. */
+    .hero img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    /* CATEGORIES */
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Sección de categorías con imágenes. */
+    .categories {
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Título de esa sección de categorías. */
+    .categories h2 {
+      font-size: 32px;
+      letter-spacing: 2px;
+      margin-bottom: 56px;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Fila de categorías con imágenes. */
+    .category-list {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Una categoría con imagen. */
+    .category {
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Imagen de una categoría. */
+    .category img {
+      width: 280px;
+      /* 👈 tamaño grande */
+      height: 280px;
+      object-fit: cover;
+      border-radius: 50%;
+      /* 🔴 círculo perfecto */
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      border: 6px solid #fff0f5;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Nombre de una categoría. */
+    .category p {
+      margin-top: 18px;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    /* ✨ Hover elegante */
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Efecto al pasar el mouse sobre una categoría con imagen. */
+    .category:hover img {
+      transform: scale(1.08);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+
+    /* INSPIRATION */
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Sección "Inspiración" con cajas. */
+    .inspiration {
+      width: 1100px;
+      /* ancho del cuadro */
+      height: 350px;
+      /* alto del cuadro */
+      margin: 0 auto;
+      /* centra el cuadro en la página */
+      display: flex;
+      gap: 150px;
+      justify-content: space-between;
+      border: 2px solid #ffffff;
+      /* opcional, para ver el cuadro */
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Caja dentro de la sección Inspiración. */
+    .inspiration .box {
+      width: 49%;
+      /* cada imagen ocupa la mitad del cuadro */
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Imagen dentro de esa caja. */
+    .inspiration .box img {
+      width: 100%;
+      /* ocupa todo el espacio de su caja */
+      height: 100%;
+      object-fit: cover;
+      /* mantiene proporción y recorta si es necesario */
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Caja genérica. */
+    .box {
+      height: 300px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Ventana de inicio de sesión (versión anterior). Aparece 3 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .swal-cute {
+      border-radius: 25px !important;
+    }
+
+    /* ===== SWEETALERT CUTE ===== */
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Ventana de inicio de sesión (versión anterior). */
+    .swal-cute {
+      border-radius: 20px !important;
+      padding: 30px !important;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Botones de inicio de sesión / registro (versión anterior). */
+    .auth-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Botón de inicio de sesión / registro (versión anterior). Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .btn-auth {
+      background: #000000;
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* === SWEETALERT GRANDE & PREMIUM === */
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Ventana de inicio de sesión (versión anterior). */
+    .swal-cute {
+      width: 440px !important;
+      /* popup más ancho */
+      padding: 40px 38px !important;
+      border-radius: 32px !important;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* TÍTULO INICIA SESION Y REGISTER SWALFIRE */
+    /* Título de las ventanas emergentes (SweetAlert). */
+    .swal2-title {
+      font-size: 40px !important;
+      margin-bottom: 20px !important;
+      color: #000000 !important;
+      font-weight: 600;
+    }
+
+    /* INPUTS GRANDES */
+    /* Campos de texto dentro de las ventanas emergentes. Aparece 3 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .swal2-input {
+      height: 54px !important;
+      font-size: 30px !important;
+      border-radius: 28px !important;
+      padding: 0 18px !important;
+      margin: 12px 0 !important;
+    }
+
+    /* Inputs más cute */
+    /* Campos de texto dentro de las ventanas emergentes. */
+    .swal2-input {
+      border-radius: 25px !important;
+      padding: 12px !important;
+      font-size: 20px !important;
+    }
+
+    /* INPUTS */
+    /* Campos de texto dentro de las ventanas emergentes. */
+    .swal2-input {
+      border-radius: 16px !important;
+      border: 1px solid #000000 !important;
+      padding: 14px !important;
+      font-size: 40px;
+    }
+
+    /* BOTONES GRANDES */
+    .swal2-confirm,
+    /* Botón "Cancelar" de las ventanas emergentes. Aparece 4 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .swal2-cancel {
+      font-size: 16px !important;
+      padding: 14px 36px !important;
+      border-radius: 999px !important;
+    }
+
+    /* BOTÓN CONFIRMAR */
+    /* Botón "Aceptar" de las ventanas emergentes. Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .swal2-confirm {
+      background: linear-gradient(135deg, #000000, #000000) !important;
+    }
+
+    /* ESPACIO ENTRE BOTONES */
+    /* Espacio entre los botones de las ventanas emergentes. */
+    .swal2-actions {
+      gap: 16px;
+    }
+
+    /* LOADER ROSADO PASTEL */
+    /* Círculo de carga de las ventanas emergentes. */
+    .swal2-loader {
+      border-color: #000000 transparent #000000 transparent !important;
+      width: 3.2em !important;
+      height: 3.2em !important;
+    }
+
+
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Botón secundario de inicio de sesión (versión anterior). */
+    .btn-auth.secondary {
+      background: #fff;
+      color: #000000;
+      border: 2px solid #000000;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Ventana rosada de inicio de sesión (versión anterior). */
+    .swal-pinky {
+      border-radius: 28px !important;
+      padding: 30px !important;
+      /*box-shadow: 0 20px 40px rgba(255, 0, 128, 0.25) !important;*/
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* TITULO */
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Título de esa ventana rosada (versión anterior). */
+    .swal-pinky-title {
+      color: #000000 !important;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+
+
+
+    /* BOTÓN CONFIRMAR */
+    /* Botón "Aceptar" de las ventanas emergentes. */
+    .swal2-confirm {
+      border-radius: 999px !important;
+      padding: 12px 28px !important;
+      font-weight: 600;
+      background: linear-gradient(135deg, #000000, #000000) !important;
+      box-shadow: 0 10px 20px rgba(255, 0, 128, 0.35);
+    }
+
+    /* BOTÓN CANCELAR */
+    /* Botón "Cancelar" de las ventanas emergentes. */
+    .swal2-cancel {
+      border-radius: 999px !important;
+      padding: 12px 28px !important;
+      background: #f3f3f3 !important;
+      color: #555 !important;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Efecto al pasar el mouse por el botón de inicio de sesión (versión anterior). */
+    .btn-auth:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(255, 0, 128, 0.3);
+    }
+
+
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Botón de inicio de sesión / registro (versión anterior). */
+    .btn-auth {
+      width: 100%;
+      padding: 14px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 30px;
+      background: #000000;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Columna izquierda (versión anterior). */
+    .left {
+      background: #ffffff;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Columna derecha (versión anterior). */
+    .right {
+      background: #eaeaea;
+    }
+
+    /*carrusel*/
+    /* Página completa: tipo de letra (Poppins) y fondo blanco. (Se repite más abajo con pequeños ajustes.) */
+    body {
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* Enlaces del menú de la cabecera (sin subrayado). Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .menu a {
+      text-decoration: none;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    /* Fila del logo y el enlace Home en la cabecera. Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Imagen grande de portada a todo el ancho. */
+    .hero {
+      position: relative;
+      left: 50%;
+      margin-left: -50vw;
+      width: 100vw;
+      background: #000000;
+      overflow: hidden;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Carrusel de imágenes (versión anterior). */
+    .carousel {
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Contenedor interno del carrusel de imágenes (versión anterior). */
+    .carousel-inner {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Pista del carrusel de imágenes (versión anterior). */
+    .carousel-track {
+      display: flex;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Una imagen del carrusel (versión anterior). */
+    .carousel-item {
+      flex: 0 0 35vw;
+      min-width: 35vw;
+      margin-right: 24px;
+    }
+
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Foto dentro del carrusel (versión anterior). */
+    .carousel-item img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+    }
+
+    /* carteras*/
+    /* GRILLA DE PRODUCTOS: tarjetas en columnas que se acomodan solas al ancho de la pantalla. También se usa en Liquidación, Ofertas y Combos. Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      padding: 15px 40px 60px;
+    }
+
+    /* TARJETA DE PRODUCTO: fondo blanco, esquinas redondas y sombra. (Se repite más abajo.) */
+    .product-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      padding: 16px;
+      text-align: center;
+      transition: transform .2s ease;
+    }
+
+    /* La tarjeta sube un poquito al pasar el mouse. Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .product-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Foto del producto dentro de la tarjeta. Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    /* Nombre del producto en la tarjeta. Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .product-card h4 {
+      font-family: 'Poppins', sans-serif;
+      margin: 10px 0 4px;
+    }
+
+    /* Textos de la tarjeta (precio, stock). */
+    .product-card p {
+      font-size: 14px;
+      color: #777;
+    }
+
+    /* Precio dentro de la tarjeta. */
+    .product-card .price {
+      color: #000000;
+      font-weight: 600;
+      margin: 8px 0;
+    }
+
+    /* Botones dentro de la tarjeta. */
+    .product-card button {
+      background: #000000;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+
+    /*combos*/
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Sección de combos con fondo negro (versión anterior, no es la de Ofertas). */
+    .combos {
+      background: #000000;
+      padding: 60px 40px;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Contenedor de la sección de combos (versión anterior). */
+    .combos-wrapper {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Título de la sección de combos (versión anterior). */
+    .combos-text h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 48px;
+      line-height: 1;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Texto de la sección de combos (versión anterior). */
+    .combos-text p {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      margin-top: 10px;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Flechas de la sección de combos (versión anterior). */
+    .combos-arrows {
+      margin-top: 20px;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Botón redondo de flecha de combos (versión anterior). */
+    .combo-btn {
+      border: 2px solid #000;
+      background: transparent;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      font-size: 18px;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Fila deslizable de combos (versión anterior). */
+    .combos-slider {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding-bottom: 10px;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Oculta la barra de desplazamiento de esa fila (versión anterior). */
+    .combos-slider::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* reutiliza el estilo de tus cards */
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Tarjeta de combo (versión anterior). Los combos nuevos usan .tarjeta-combo en app.js. */
+    .combo-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 20px;
+      min-width: 220px;
+      position: relative;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Imagen de la tarjeta de combo (versión anterior). */
+    .combo-card img {
+      width: 100%;
+      border-radius: 16px;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Etiqueta de combo (versión anterior). */
+    .combo-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #ffe5ec;
+      color: #000000;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 20px;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Precio de combo (versión anterior). */
+    .combo-price {
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
+    /* BOTÓN NEGRO "Agregar" (y botones de acción en general). Se repite más abajo. */
+    .btn-cart {
+      margin-top: 10px;
+      border: none;
+      background: #000000;
+      color: #fff;
+      /* 👈 TEXTO BLANCO */
+      padding: 10px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all .25s ease;
+    }
+
+    /* Efecto del botón negro al pasar el mouse. */
+    .btn-cart:hover {
+      background: #000000;
+      transform: translateY(-1px);
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Numerito sobre el carrito (versión anterior; ahora se usa #cartCount). */
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #000000;
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(255, 126, 168, .4);
+    }
+
+    /* Caja con los botones − cantidad + de cada tarjeta. (Se repite más abajo.) */
+    .quantity-container {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 30px;
+      box-shadow: inset 0 0 0 1px #000000;
+    }
+
+    /* Botones redondos − y + de cantidad. (Se repite más abajo.) */
+    .qty-btn {
+      background: #000000;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      color: #fff;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .2s ease;
+    }
+
+    /* Efecto al pasar el mouse por − y +. */
+    .qty-btn:hover {
+      transform: scale(1.08);
+    }
+
+    /* Número de cantidad entre − y +. Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .quantity-container span {
+      min-width: 22px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #000000;
+    }
+
+    /* Ventana del carrito y del formulario de pedido. Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .swal-carrito {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Una fila del carrito (foto, datos, controles). (Se repite más abajo.) */
+    .carrito-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px;
+      border-radius: 14px;
+      background: #fff5f8;
+      margin-bottom: 12px;
+    }
+
+    /* Foto pequeña del producto en el carrito. Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .carrito-item img {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      object-fit: cover;
+    }
+
+    /* botones, inputs, etc */
+    /* ===== BOTONES + - ===== */
+    /* Botones − cantidad + dentro del carrito. (Se repite más abajo.) */
+    .carrito-controles {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Botones − y + del carrito. (Se repite más abajo.) */
+    .carrito-controles button {
+      border: none;
+      background: #000000;
+      color: white;
+      border-radius: 10px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    /* Botón del tachito 🗑 para quitar un producto del carrito. (Se repite más abajo.) */
+    .carrito-eliminar {
+      background: transparent;
+      border: none;
+      color: #000000;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Una fila del carrito (foto, datos, controles). (Se repite más abajo.) */
+    .carrito-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* info crece y empuja lo demás a la derecha */
+    /* Texto del producto en el carrito (nombre, precio, subtotal). Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .carrito-info {
+      flex: 1;
+      text-align: left;
+    }
+
+    /* Nombre del producto en el carrito. Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .carrito-info b {
+      color: #444;
+      font-size: 14px;
+    }
+
+    /* Precio y subtotal en letra pequeña dentro del carrito. Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .carrito-info small {
+      color: #999;
+    }
+
+    /* + - cantidad */
+    /* Botones − cantidad + dentro del carrito. (Se repite más abajo.) */
+    .carrito-controles {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      /* 👉 empuja a la derecha */
+    }
+
+    /* tacho */
+    /* Botón del tachito 🗑 para quitar un producto del carrito. (Se repite más abajo.) */
+    .carrito-eliminar {
+      margin-left: 8px;
+    }
+
+    /* Todas las ventanas emergentes con esquinas muy redondas. Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .swal2-popup {
+      border-radius: 32px !important;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Botones redondos */
+    .swal2-confirm,
+    /* Botón "Cancelar" de las ventanas emergentes. */
+    .swal2-cancel {
+      border-radius: 999px !important;
+      padding: 10px 26px !important;
+      font-size: 14px;
+    }
+
+    /* Iconos (check, error, info) más suaves */
+    /* Iconos de las ventanas emergentes (éxito, error…). Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .swal2-icon {
+      margin-top: 10px !important;
+    }
+
+    /* Inputs dentro de Swal */
+    .swal2-input,
+    .swal2-textarea,
+    /* Selectores desplegables dentro de las ventanas emergentes. Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .swal2-select {
+      border-radius: 18px !important;
+      font-size: 14px;
+    }
+
+    /* Swal sin bordes duros */
+    /* Fondo desenfocado detrás de las ventanas emergentes. Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .swal2-container {
+      backdrop-filter: blur(3px);
+    }
+
+    /* Campos del formulario de pedido (nombre, teléfono, dirección…). Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .input-bonito {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-radius: 18px;
+      border: 1px solid #eee;
+      font-size: 14px;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    /* Cómo se ve el campo del formulario cuando haces clic en él. Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .input-bonito:focus {
+      border-color: #000000;
+      box-shadow: 0 0 0 2px rgba(255, 126, 168, 0.15);
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Barra con brillo (versión anterior). */
+    .shine-bar {
+      background: linear-gradient(135deg, #000000, #000000);
+      padding: 20px 20px;
+      font-family: 'Playfair Display', serif;
+      /* Fuente profesional */
+      font-size: 45px;
+      /* Ajusta según tu gusto */
+      font-weight: 700;
+      /* Negrita elegante */
+      text-align: center;
+      /* Centrado */
+      color: #333;
+      /* Color más sobrio y profesional */
+      line-height: 1.3;
+      /* Mejor legibilidad */
+      position: relative;
+      margin-top: 80px;
+      overflow: hidden;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Título de la barra con brillo (versión anterior). */
+    .shine-bar h2 {
+      color: rgb(0, 0, 0);
+      font-size: 35px;
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 1px;
+    }
+
+    /* luces */
+    .shine-bar::before,
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Efecto de luz de la barra con brillo (versión anterior). Aparece 2 veces en este archivo: si no ves el cambio, revisa también las otras (gana la última). */
+    .shine-bar::after {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      filter: blur(60px);
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Efecto de luz de la barra con brillo (versión anterior). */
+    .shine-bar::before {
+      top: -60px;
+      left: -60px;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Efecto de luz de la barra con brillo (versión anterior). */
+    .shine-bar::after {
+      bottom: -60px;
+      right: -60px;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Pie de página (versión anterior). */
+    .footer-anlu {
+      background: #fff;
+      padding: 50px 20px 20px;
+      border-top: 1px solid #eee;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Contenido del pie de página (versión anterior). */
+    .footer-content {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      /* Apila los elementos verticalmente */
+      align-items: center;
+      /* Centra horizontalmente */
+      text-align: center;
+      /* Para que el texto quede centrado */
+      gap: 20px;
+      /* Espacio entre elementos */
+    }
+
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Nombre de la marca en el pie de página (versión anterior). */
+    .footer-brand h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      color: #000000;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Texto de la marca en el pie de página (versión anterior). */
+    .footer-brand p {
+      color: #777;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Iconos de redes en el pie de página (versión anterior). */
+    .footer-social a {
+      font-size: 22px;
+      margin-right: 12px;
+      color: #000000;
+      transition: transform .2s;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Efecto al pasar el mouse por las redes del pie (versión anterior). */
+    .footer-social a:hover {
+      transform: scale(1.2);
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Título de contacto en el pie de página (versión anterior). */
+    .footer-contact h4 {
+      color: #444;
+      margin-bottom: 8px;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Datos de contacto en el pie de página (versión anterior). */
+    .footer-contact p {
+      color: #777;
+      font-size: 14px;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Línea final del pie de página (versión anterior). */
+    .footer-bottom {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    /* Página completa: tipo de letra (Poppins) y fondo blanco. (Se repite más abajo con pequeños ajustes.) */
+    body {
+      margin: 0;
+      background: #fff;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* GRID */
+    /* GRILLA DE PRODUCTOS: tarjetas en columnas que se acomodan solas al ancho de la pantalla. También se usa en Liquidación, Ofertas y Combos. */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      padding: 30px 40px 60px;
+    }
+
+
+    /* CARD */
+    /* TARJETA DE PRODUCTO: fondo blanco, esquinas redondas y sombra. (Se repite más abajo.) */
+    .product-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      transition: transform .3s;
+    }
+
+    /* La tarjeta sube un poquito al pasar el mouse. */
+    .product-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Foto del producto dentro de la tarjeta. */
+    .product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    /* Nombre del producto en la tarjeta. */
+    .product-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      margin: 12px 0 6px;
+    }
+
+    /* Precio (negrita y tamaño). */
+    .price {
+      color: #000000;
+      font-weight: 500;
+    }
+
+    /* BOTÓN NEGRO "Agregar" (y botones de acción en general). Se repite más abajo. */
+    .btn-cart {
+      margin-top: 10px;
+      border: none;
+      background: #000000;
+      padding: 10px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* SEARCH */
+    /* Caja del buscador (fondo gris, bordes redondos). Se repite más abajo; gana la última. */
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #f6f6f6;
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+
+    /* Campo de texto del buscador. */
+    .search-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      margin-left: 6px;
+    }
+
+    /* Caja con los botones − cantidad + de cada tarjeta. (Se repite más abajo.) */
+    .quantity-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+      gap: 6px;
+    }
+
+    /* Botones redondos − y + de cantidad. (Se repite más abajo.) */
+    .qty-btn {
+      background: #000000;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* Número de cantidad entre − y +. */
+    .quantity-container span {
+      min-width: 24px;
+      text-align: center;
+      display: inline-block;
+    }
+
+    /* ===== SWEETALERT CARRITO ===== */
+    /* Ventana del carrito y del formulario de pedido. */
+    .swal-carrito {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Una fila del carrito (foto, datos, controles). (Se repite más abajo.) */
+    .carrito-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px;
+      border-radius: 14px;
+      background: #fff5f8;
+      margin-bottom: 12px;
+    }
+
+    /* Foto pequeña del producto en el carrito. */
+    .carrito-item img {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      object-fit: cover;
+    }
+
+    /* Texto del producto en el carrito (nombre, precio, subtotal). */
+    .carrito-info {
+      flex: 1;
+      text-align: left;
+    }
+
+    /* Nombre del producto en el carrito. */
+    .carrito-info b {
+      color: #444;
+      font-size: 14px;
+    }
+
+    /* Precio y subtotal en letra pequeña dentro del carrito. */
+    .carrito-info small {
+      color: #999;
+    }
+
+    /* Botones − cantidad + dentro del carrito. (Se repite más abajo.) */
+    .carrito-controles {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /*aqui form*/
+    /* Campos del formulario de pedido (nombre, teléfono, dirección…). */
+    .input-bonito {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-radius: 18px;
+      border: 1px solid #eee;
+      font-size: 14px;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    /* Cómo se ve el campo del formulario cuando haces clic en él. */
+    .input-bonito:focus {
+      border-color: #000000;
+      box-shadow: 0 0 0 2px rgba(255, 126, 168, 0.15);
+    }
+
+    /* Botones − y + del carrito. (Se repite más abajo.) */
+    .carrito-controles button {
+      border: none;
+      background: #000000;
+      color: white;
+      border-radius: 10px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    /* Botón del tachito 🗑 para quitar un producto del carrito. (Se repite más abajo.) */
+    .carrito-eliminar {
+      background: transparent;
+      border: none;
+      color: #000000;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /*carrusel palabras*/
+    /* ===== CARRUSEL DE TEXTO ===== */
+    /* BARRA NEGRA con frases que se desplazan. */
+    .text-carousel {
+      width: 100vw;
+      overflow: hidden;
+      background: black;
+      padding: 8px 0;
+    }
+
+    /* Fila interior que se mueve de derecha a izquierda (lo anima app.js). */
+    .text-inner {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+
+    /* Bloque con las frases (hay dos iguales para que el giro no se corte). */
+    .text-track {
+      display: flex;
+      gap: 40px;
+      padding-right: 40px;
+      white-space: nowrap;
+    }
+
+    /* Cada frase de la barra negra (tamaño y color blanco). */
+    .text-track span {
+      font-size: 16px;
+      font-weight: 500;
+      color: white;
+    }
+
+
+    /*HEADER HOME CATEGORIA*/
+    /* Enlaces del menú de la cabecera (sin subrayado). */
+    .menu a {
+      text-decoration: none;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    /* Fila del logo y el enlace Home en la cabecera. */
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    /* ===== SWEETALERT GLOBAL CURVEADO ===== */
+    /* Todas las ventanas emergentes con esquinas muy redondas. */
+    .swal2-popup {
+      border-radius: 32px !important;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Botones redondos */
+    .swal2-confirm,
+    /* Botón "Cancelar" de las ventanas emergentes. */
+    .swal2-cancel {
+      border-radius: 999px !important;
+      padding: 10px 26px !important;
+      font-size: 14px;
+    }
+
+    /* Iconos (check, error, info) más suaves */
+    /* Iconos de las ventanas emergentes (éxito, error…). */
+    .swal2-icon {
+      margin-top: 10px !important;
+    }
+
+    /* Inputs dentro de Swal */
+    .swal2-input,
+    .swal2-textarea,
+    /* Selectores desplegables dentro de las ventanas emergentes. */
+    .swal2-select {
+      border-radius: 18px !important;
+      font-size: 14px;
+    }
+
+    /* Swal sin bordes duros */
+    /* Fondo desenfocado detrás de las ventanas emergentes. */
+    .swal2-container {
+      backdrop-filter: blur(3px);
+    }
+
+
+    /* BARRA DE CATEGORÍAS de Inicio (se queda pegada arriba al bajar). */
+    .categories-bar {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 20px 0;
+      position: sticky;
+      top: 1px;
+      z-index: 999;
+    }
+
+    /* Botón en forma de píldora (categorías, menú y filtros). */
+    .category-btn {
+      padding: 10px 18px;
+      border-radius: 30px;
+      border: 1px solid #000;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 500;
+      transition: .2s;
+    }
+
+    .category-btn.active,
+    /* Botón de categoría activo o con el mouse encima: fondo negro. */
+    .category-btn:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    /* NO SE USA ahora (de una versión anterior; puedes borrarla sin que cambie nada). Contenedor del logo (tipografía y tamaño). Se repite más abajo. */
+    .logo {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Tamaño de la imagen del logo. */
+    .logo-img {
+      height: 80px;
+      /* ajusta a tu gusto */
+      width: auto;
+      margin-left: 1px;
+    }
+
+
+    /* ================================================
+       NAVEGACIÓN, OFERTAS, BANNERS, PROYECTOS, NOSOTROS
+       ================================================ */
+    /* Todo lo que tenga el atributo "hidden" desaparece de la pantalla. */
+    [hidden] {
+      display: none !important;
+    }
+
+    /* TARJETA DE PRODUCTO: fondo blanco, esquinas redondas y sombra. (Se repite más abajo.) */
+    .product-card {
+      position: relative;
+    }
+
+    /* Menú de secciones */
+    /* MENÚ DE SECCIONES (Inicio · Ofertas · Proyectos · Nosotros), centrado. */
+    .main-nav {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 14px 16px 0;
+    }
+
+    /* Cada botón del menú: sin subrayado, con icono y texto. */
+    .main-nav a {
+      text-decoration: none;
+      color: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Botón de la sección actual: fondo negro. */
+    .main-nav a.active {
+      background: #000;
+      color: #fff;
+    }
+
+    /* Tamaño de letra y relleno de los botones del menú. */
+    .main-nav a.category-btn {
+      font-size: 14px;
+      padding: 9px 16px;
+    }
+
+    /* Título grande de cada sección (Ofertas, Proyectos, Nosotros). */
+    .vista-titulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      text-align: center;
+      margin: 24px 16px 4px;
+    }
+
+    /* Texto pequeño bajo el título de una sección. */
+    .vista-sub {
+      text-align: center;
+      color: #555;
+      padding: 0 16px;
+    }
+
+    /* Fila de botones de filtro de Proyectos. */
+    .filtros-bar {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 16px;
+    }
+
+    /* Ofertas */
+    /* ETIQUETA ROJA sobre la tarjeta (-20%, COMBO, etc.). */
+    .badge-oferta {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 1;
+      background: #e11d48;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Precio normal tachado cuando hay oferta. */
+    .precio-antes {
+      text-decoration: line-through;
+      color: #888;
+      font-size: 0.9em;
+      margin-right: 6px;
+    }
+
+    /* Precio rebajado en rojo. */
+    .precio-oferta {
+      color: #e11d48;
+      font-weight: 600;
+    }
+
+    /* Banners */
+    /* Caja que contiene el carrusel de banners. */
+    .banners-box {
+      margin: 16px 40px 0;
+    }
+
+    /* Fila deslizable de banners (se desplaza sola cada 5 segundos). */
+    .banner-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      border-radius: 22px;
+    }
+
+    /* Oculta la barra de desplazamiento de los banners. */
+    .banner-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Un banner: ocupa todo el ancho de la caja. */
+    .banner {
+      position: relative;
+      flex: 0 0 100%;
+      height: 300px;
+      scroll-snap-align: start;
+      background: #000;
+      cursor: pointer;
+    }
+
+    /* Imagen del banner (cubre todo el espacio). */
+    .banner img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.9;
+    }
+
+    /* Título y subtítulo encima del banner, con sombra oscura abajo. */
+    .banner-texto {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 26px 28px;
+      color: #fff;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+    }
+
+    /* Título del banner. */
+    .banner-texto h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+    }
+
+    /* Subtítulo del banner. */
+    .banner-texto p {
+      font-size: 15px;
+    }
+
+    /* Proyectos: columnas tipo mosaico */
+    /* GRILLA DE PROYECTOS en columnas tipo mosaico (cada tarjeta con su propia altura). */
+    .projects-grid {
+      columns: 240px;
+      column-gap: 24px;
+      padding: 10px 40px 60px;
+    }
+
+    /* Tarjeta de un proyecto. */
+    .proyecto-card {
+      break-inside: avoid;
+      margin-bottom: 24px;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .3s;
+    }
+
+    /* La tarjeta de proyecto sube un poquito al pasar el mouse. */
+    .proyecto-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Foto del proyecto (ancho completo, altura natural). */
+    .proyecto-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Zona de texto bajo la foto del proyecto. */
+    .proyecto-info {
+      padding: 14px 16px 18px;
+    }
+
+    /* Etiqueta pequeña con el tipo de proyecto (Manualidades…). */
+    .proyecto-tipo {
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #777;
+    }
+
+    /* Título del proyecto. */
+    .proyecto-info h3 {
+      font-size: 18px;
+      font-weight: 500;
+      margin: 4px 0 6px;
+    }
+
+    /* Descripción corta del proyecto (máximo 3 líneas). */
+    .proyecto-info p {
+      font-size: 14px;
+      color: #555;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Nosotros */
+    /* Tarjeta con los datos de la librería. */
+    .nosotros-card {
+      max-width: 640px;
+      margin: 20px auto 60px;
+      padding: 28px;
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Nombre de la librería en Nosotros. */
+    .nosotros-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    /* Descripción de la librería. */
+    .nosotros-desc {
+      color: #555;
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    /* Una línea de datos (dirección, horario, teléfono…) con su icono. */
+    .nosotros-fila {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin: 12px 0;
+    }
+
+    /* Icono de cada línea de datos. */
+    .nosotros-fila i {
+      width: 20px;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    /* Enlaces dentro de los datos (teléfono, WhatsApp). */
+    .nosotros-fila a {
+      color: inherit;
+    }
+
+    /* Botón "Cómo llegar". */
+    .nosotros-mapa {
+      display: inline-block;
+      width: auto;
+      margin-top: 12px;
+      padding: 10px 22px;
+      text-decoration: none;
+    }
+
+    /* Fila de iconos de redes sociales. */
+    .nosotros-redes {
+      display: flex;
+      gap: 18px;
+      margin-top: 18px;
+      font-size: 26px;
+    }
+
+    /* Cada icono de red social. */
+    .nosotros-redes a {
+      color: #000;
+    }
+
+    /* Título de cada bloque de Ofertas (Combos, Liquidación, Ofertas) */
+    /* Título de cada bloque de Ofertas (Combos, Liquidación, Ofertas). */
+    .bloque-titulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      margin: 32px 40px 0;
+    }
+
+    /* Etiqueta naranja para los productos en Liquidación */
+    /* Etiqueta naranja para los productos en Liquidación. */
+    .badge-oferta.liquidacion {
+      background: #ea580c;
+    }
+
+    /* Lista de lo que incluye un combo, dentro de su tarjeta */
+    /* Lista de lo que incluye un combo, dentro de su tarjeta. */
+    .combo-lista {
+      list-style: none;
+      text-align: left;
+      font-size: 13px;
+      color: #555;
+      margin: 6px 0 8px;
+      padding: 0 4px;
+    }
+
+    /* Cada producto de la lista del combo. */
+    .combo-lista li {
+      margin: 2px 0;
+    }
+
+    @media (max-width: 600px) {
+      .main-nav {
+        gap: 6px;
+      }
+
+      .main-nav a.category-btn {
+        padding: 8px 12px;
+      }
+
+      .main-nav a i {
+        display: none;
+      }
+
+      .banners-box {
+        margin: 12px 14px 0;
+      }
+
+      .banner {
+        height: 180px;
+      }
+
+      .banner-texto h3 {
+        font-size: 22px;
+      }
+
+      .projects-grid {
+        columns: 2 140px;
+        column-gap: 14px;
+        padding: 10px 14px 40px;
+      }
+
+      .nosotros-card {
+        margin: 16px 14px 40px;
+        padding: 20px;
+      }
+
+      .bloque-titulo {
+        margin: 24px 14px 0;
+      }
+    }
+
