@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<!-- ======================================================================
+     index.html — ESTRUCTURA DE LA PÁGINA (lo que se ve y dónde está cada cosa)
+
+     Este archivo SOLO tiene la estructura. Cada parte tiene su propio archivo:
+       - estilos.css → colores, tamaños y diseño
+       - app.js      → lo que hace la página (productos, carrito, ofertas…)
+
+     ORDEN DE LA PÁGINA:
+       1. Pantalla de carga
+       2. Cabecera: logo, menú (Inicio · Ofertas · Proyectos · Nosotros), buscador y carrito
+       3. Barra negra con frases que se desplazan
+       4. Secciones (solo se ve una a la vez)
+       5. Botón flotante del carrito (solo en celular) y scripts
+     ====================================================================== -->
+
+<head>
+  <meta charset="UTF-8">
+  <!-- IMPORTANTE para celulares: sin esta línea el celular dibuja la página como si fuera de computadora -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Nombre que aparece en la pestaña del navegador -->
+  <title>Librería Escolaris</title>
+
+  <!-- Descripción para Google y vista previa al compartir el enlace por WhatsApp o redes -->
+  <meta name="description" content="Librería Escolaris: útiles escolares, material de oficina, ofertas y combos con envíos a todo el Perú. Pide por WhatsApp.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Librería Escolaris">
+  <meta property="og:title" content="Librería Escolaris">
+  <meta property="og:description" content="Útiles escolares, ofertas y combos con envíos a todo el Perú.">
+  <meta property="og:url" content="https://escolaris.page/">
+  <meta property="og:locale" content="es_PE">
+  <!-- Cuando tengas una imagen para compartir (ideal 1200x630, en .png o .jpg), súbela a la carpeta imagenes/
+       y quita las marcas de comentario de la línea de abajo:
+  <meta property="og:image" content="https://escolaris.page/imagenes/compartir.png">
+  -->
+
+  <!-- ICONOS (Font Awesome) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- FUENTES (Google Fonts) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- ESTILOS: primero el archivo anterior (style.css) y luego el principal (estilos.css) -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+  <!-- ================= 1. PANTALLA DE CARGA =================
+       Tapa la página hasta que llegan los productos.
+       Si falla la carga, app.js la reemplaza por un mensaje de error. -->
+  <div id="pageLoader" style="
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.4s ease;
+">
+    <div style="font-size: 70px; color: #000000; margin-bottom: 20px;">
+      <i class="fa fa-spinner fa-spin"></i>
+    </div>
+    <h2 style="
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: #000000;
+    margin-bottom: 12px;
+  ">
+      Cargando colección...
+    </h2>
+    <p style="color: #555; font-size: 16px;">
+      Preparando los productos
+    </p>
+  </div>
+
+
+  <!-- ================= 2. CABECERA =================
+       De izquierda a derecha: logo · menú de secciones · buscador y carrito.
+       En celular se reacomoda: arriba logo, buscador y carrito; debajo el menú.
+       Cada botón del menú lleva a una sección: href="#ofertas" muestra id="vista-ofertas".
+       Para agregar una sección nueva: crea el botón aquí, el <section id="vista-NOMBRE">
+       abajo, y añade "NOMBRE" a la lista VISTAS en app.js. -->
+  <header class="header">
+
+    <!-- Logo (al tocarlo lleva a Inicio).
+         IMPORTANTE: en src va el nombre COMPLETO del archivo, con su extensión (.png, .jpg…) -->
+    <a href="#inicio" class="brand" aria-label="Librería Escolaris, ir al inicio">
+      <img src="imagenes/logo.jfif" alt="Librería Escolaris" class="logo-img">
+    </a>
+
+    <!-- Menú de secciones -->
+    <nav class="main-nav" id="mainNav" aria-label="Secciones">
+      <a href="#inicio" class="category-btn active" data-vista="inicio"><i class="fa fa-house"></i> Inicio</a>
+      <a href="#ofertas" class="category-btn" data-vista="ofertas"><i class="fa fa-tags"></i> Ofertas</a>
+      <a href="#proyectos" class="category-btn" data-vista="proyectos"><i class="fa fa-lightbulb"></i> Proyectos</a>
+      <a href="#nosotros" class="category-btn" data-vista="nosotros"><i class="fa fa-store"></i> Nosotros</a>
+    </nav>
+
+    <div class="actions">
+
+      <!-- Buscador de productos (lo controla app.js) -->
+      <div class="search-box">
+        <i class="fa fa-search" aria-hidden="true"></i>
+        <input type="text" id="searchInput" placeholder="Buscar..." aria-label="Buscar productos">
+      </div>
+
+      <!-- Botón del carrito; el numerito (cartCount) lo actualiza app.js -->
+      <button class="icon-btn" onclick="mostrarCarrito()" aria-label="Ver mi carrito">
+        <i class="fa fa-bag-shopping" aria-hidden="true"></i>
+        <span id="cartCount" class="cart-count"></span>
+      </button>
+
+    </div>
+  </header>
+
+
+  <!-- ================= 3. BARRA NEGRA DE FRASES =================
+       Cambia el texto de los <span>. Los dos bloques (.text-track) deben tener
+       las mismas frases: el segundo es una copia para que el giro no se corte. -->
+  <div class="text-carousel" aria-hidden="true">
+    <div class="text-inner" id="textInner">
+      <div class="text-track">
+        <span>ÚTILES ESCOLARES</span>
+        <span>ENVÍOS A TODO EL PERÚ</span>
+        <span>PIDE POR WHATSAPP</span>
+        <span>OFERTAS Y COMBOS</span>
+        <span>IDEAS PARA TUS PROYECTOS</span>
+      </div>
+
+      <!-- CLON (copia del bloque de arriba) -->
+      <div class="text-track">
+        <span>ÚTILES ESCOLARES</span>
+        <span>ENVÍOS A TODO EL PERÚ</span>
+        <span>PIDE POR WHATSAPP</span>
+        <span>OFERTAS Y COMBOS</span>
+        <span>IDEAS PARA TUS PROYECTOS</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= 4. SECCIONES ================= -->
+  <main>
+
+    <!-- NOTA: el título de cada sección (h2 con class "sr-only") no se ve en pantalla porque el menú ya
+         indica dónde estás; se deja en el código para Google y lectores de pantalla.
+
+         INICIO: banners, botones de categorías y todos los productos.
+         Todo se llena desde app.js (no escribas productos aquí). -->
+    <section id="vista-inicio" class="vista">
+      <h2 class="sr-only">Productos</h2>
+      <div class="banners-box" data-banners hidden></div>
+      <div id="categoriesBar" class="categories-bar"></div>
+      <section class="products-grid" id="productsGrid"></section>
+    </section>
+
+    <!-- OFERTAS: banners + Combos + Liquidación + Ofertas.
+         Cada bloque (título + grilla) se oculta solo si no hay nada que mostrar.
+         El contenido sale de las pestañas "Ofertas" y "Combos" de tu hoja de Google. -->
+    <section id="vista-ofertas" class="vista" hidden>
+      <h2 class="vista-titulo sr-only">Ofertas</h2>
+      <div class="banners-box" data-banners hidden></div>
+
+      <!-- Mensaje cuando no hay nada publicado -->
+      <p id="ofertasVacio" class="vista-sub" hidden>Pronto tendremos nuevas ofertas ✨</p>
+
+      <!-- Combos -->
+      <h3 class="bloque-titulo" id="tituloCombos" hidden>🎁 Combos</h3>
+      <section class="products-grid" id="combosGrid" hidden></section>
+
+      <!-- Liquidación (productos que queremos que salgan) -->
+      <h3 class="bloque-titulo" id="tituloLiquidacion" hidden>🔥 Liquidación</h3>
+      <section class="products-grid" id="liquidacionGrid" hidden></section>
+
+      <!-- Ofertas (productos con precio rebajado) -->
+      <h3 class="bloque-titulo" id="tituloOfertas" hidden>🏷️ Ofertas</h3>
+      <section class="products-grid" id="ofertasGrid" hidden></section>
+    </section>
+
+    <!-- PROYECTOS: ideas de manualidades y trabajos escolares (pestaña "Proyectos") -->
+    <section id="vista-proyectos" class="vista" hidden>
+      <h2 class="vista-titulo sr-only">Proyectos e ideas</h2>
+      <p class="vista-sub">Manualidades y trabajos escolares para inspirarte</p>
+      <div id="proyectosFiltros" class="filtros-bar"></div>
+      <section class="projects-grid" id="proyectosGrid"></section>
+    </section>
+
+    <!-- NOSOTROS: datos de la librería (pestaña "Datos") -->
+    <section id="vista-nosotros" class="vista" hidden>
+      <h2 class="vista-titulo sr-only">Nosotros</h2>
+      <div id="nosotrosBox" class="nosotros-card"></div>
+    </section>
+
+  </main>
+
+
+  <!-- ================= 5. BOTÓN FLOTANTE DEL CARRITO =================
+       Solo se ve en celular (el de la cabecera se pierde al bajar). Su numerito lo actualiza app.js. -->
+  <button class="cart-flotante" onclick="mostrarCarrito()" aria-label="Ver mi carrito">
+    <i class="fa fa-bag-shopping" aria-hidden="true"></i>
+    <span id="cartCountFlot" class="cart-count"></span>
+  </button>
+
+
+  <!-- ================= 6. SCRIPTS =================
+       jQuery: usado para enviar pedidos. SweetAlert2: ventanas emergentes (carrito, detalle…).
+       app.js debe ir AL FINAL, después de estas dos librerías. -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="app.js"></script>
+
+</body>
+
+</html>
