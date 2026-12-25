@@ -31,7 +31,7 @@
    ====================================================================== */
 
 // Dirección de tu Apps Script (productos, información y pedidos).
-const URL_API = "https://script.google.com/macros/s/AKfycbw-XhxdbHASV6Nx_o9XqcY-_p5IQZ9YiybKqET-PZXKy5AWVtu9BoZwKjldfoDnqA_b1A/exec";
+const URL_API = "https://script.google.com/macros/s/AKfycbyUpZ8CGQkmhGoj2hVN_zDLnzc3gktIVWAvQmGm-lcFgealTo_H7GzSgTqnwTkj5oFf/exec";
 
 // Enlace base de las pestañas publicadas en la web (Archivo > Compartir > Publicar en la Web).
 // Pega aquí lo que va ANTES de "?gid=", por ejemplo:
