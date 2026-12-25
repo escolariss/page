@@ -37,7 +37,7 @@ const URL_API = "https://script.google.com/macros/s/AKfycbyUpZ8CGQkmhGoj2hVN_zDL
 // Pega aquí lo que va ANTES de "?gid=", por ejemplo:
 //   "https://docs.google.com/spreadsheets/d/e/2PACX-xxxxxxxx/pub"
 // Mientras esté vacío, las secciones nuevas muestran "Pronto…".
-const PUB_BASE = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRqO0KTUyOBfVNAWWv5thsZvJgKBBC_ng8Sf9M5xvIrkuKi2wqVDd8gQjJTqRdVN7BIwCiy_b-82jMY/pub";
+const PUB_BASE = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR3fNlDsoJvV8OqEpfLhQ2JCSZVTHp-aY2egFbKCiSOjvr5c1a8yYVT6xswHkcGSt8A8mBv_ijS8h-n/pub";
 
 // Número (gid) de cada pestaña de la hoja. No lo cambies salvo que borres y recrees una pestaña.
 const GIDS = {
